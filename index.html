@@ -26,13 +26,8 @@
         .splash-title span { color: #ff0000; }
         @keyframes pulse { 0% { transform: scale(1); } 100% { transform: scale(1.08); } }
 
-        /* Top Banner Ad Holder */
-        .admob-top-banner { width: 100%; background: #111; text-align: center; min-height: 50px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #222; position: sticky; top: 0; z-index: 1001; }
-        .admob-top-banner:empty { display: none; }
-
         /* Header Bar */
         .header { background: #0f0f0f; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #222; transition: top 0.3s; }
-        body.has-top-banner .header { top: 50px; }
 
         .app-brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
         .header-logo-svg { width: 34px; height: 34px; overflow: visible; }
@@ -49,7 +44,6 @@
 
         /* Categories Bar */
         .categories-bar { background: #000; display: flex; gap: 8px; padding: 10px 15px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid #111; position: sticky; top: 57px; z-index: 999; }
-        body.has-top-banner .categories-bar { top: 107px; }
         .categories-bar::-webkit-scrollbar { display: none; }
         .chip { background: #272727; color: #fff; padding: 6px 14px; border-radius: 8px; font-size: 13px; border: none; cursor: pointer; white-space: nowrap; transition: background 0.2s; }
         .chip.active { background: #fff; color: #000; font-weight: bold; }
@@ -163,28 +157,6 @@
         .control-btn:active { transform: scale(0.9); }
         .control-btn svg { width: 24px; height: 24px; fill: #fff; }
 
-        /* TRUE FULLSCREEN APEX CUSTOM AD NETWORK MODAL */
-        #apexAdModal { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #000; z-index: 999999; flex-direction: column; justify-content: space-between; }
-        
-        .apex-ad-topbar { position: absolute; top: 0; left: 0; width: 100%; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; z-index: 10; background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent); }
-        .apex-ad-badge { background: #ff0000; color: #fff; font-size: 11px; font-weight: bold; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 1px; }
-        .apex-ad-skip-btn { background: rgba(0, 0, 0, 0.7); border: 1px solid rgba(255, 255, 255, 0.5); color: #fff; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px; backdrop-filter: blur(4px); }
-        .apex-ad-skip-btn svg { width: 16px; height: 16px; fill: #fff; }
-
-        .apex-ad-video-container { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer; background: #000; }
-        .apex-ad-media { width: 100%; height: 100%; object-fit: contain; }
-
-        .apex-ad-bottombar { position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); display: flex; flex-direction: column; gap: 10px; z-index: 10; text-align: center; }
-        .apex-ad-url-text { color: #00ffcc; font-size: 12px; word-break: break-all; text-decoration: underline; cursor: pointer; font-weight: 600; }
-        .apex-ad-red-btn { display: block; width: 100%; background: #ff0000; color: #fff; text-decoration: none; padding: 14px; border-radius: 10px; font-weight: bold; font-size: 15px; text-align: center; box-shadow: 0 4px 15px rgba(255,0,0,0.4); border: none; cursor: pointer; }
-
-        /* IN-APP BROWSER IFRAME MODAL (OPENS INSIDE THE APP!) */
-        #inAppBrowserModal { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #000; z-index: 9999999; flex-direction: column; }
-        .inapp-browser-header { background: #141414; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #333; height: 52px; flex-shrink: 0; }
-        .inapp-browser-url { background: #222; color: #aaa; font-size: 12px; padding: 6px 12px; border-radius: 16px; flex: 1; margin: 0 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; border: 1px solid #333; }
-        .inapp-browser-close { background: #ff0000; color: #fff; border: none; padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
-        #inAppBrowserIframe { width: 100%; flex: 1; border: none; background: #fff; }
-
         .page-view { display: none; }
         .page-view.active { display: block; }
         .feed-loader { text-align: center; padding: 20px; color: #aaa; font-size: 13px; }
@@ -206,9 +178,6 @@
         </svg>
         <div class="splash-title">APEX <span>Play</span></div>
     </div>
-
-    <!-- Top Banner Ad Container -->
-    <div class="admob-top-banner" id="topBannerContainer"></div>
 
     <!-- Header Bar -->
     <div class="header">
@@ -350,97 +319,10 @@
         </div>
     </div>
 
-    <!-- TRUE FULLSCREEN APEX CUSTOM AD NETWORK MODAL -->
-    <div id="apexAdModal">
-        <div class="apex-ad-topbar">
-            <div class="apex-ad-badge">Sponsored Ad</div>
-            <button class="apex-ad-skip-btn" onclick="closeApexAd()">
-                Skip 
-                <svg viewBox="0 0 24 24"><path d="M5 4l10 8L5 20V4zM19 4v16h-2V4h2z"/></svg>
-            </button>
-        </div>
-        
-        <div class="apex-ad-video-container" onclick="openInAppBrowser()">
-            <video id="apexAdVideo" class="apex-ad-media" src="https://files.catbox.moe/izdue1.mp4" autoplay playsinline></video>
-        </div>
-
-        <div class="apex-ad-bottombar">
-            <span class="apex-ad-url-text" onclick="event.stopPropagation(); openInAppBrowser();">https://g-1-six.vercel.app/</span>
-            <button class="apex-ad-red-btn" onclick="event.stopPropagation(); openInAppBrowser();">Visit Website 🚀</button>
-        </div>
-    </div>
-
-    <!-- IN-APP BROWSER IFRAME MODAL (STAYS INSIDE APEX PLAY) -->
-    <div id="inAppBrowserModal">
-        <div class="inapp-browser-header">
-            <span style="font-size:13px; font-weight:bold; color:#fff;">🔒 Apex Browser</span>
-            <div class="inapp-browser-url" id="inappUrlDisplay">https://g-1-six.vercel.app/</div>
-            <button class="inapp-browser-close" onclick="closeInAppBrowser()">Close ✕</button>
-        </div>
-        <iframe id="inAppBrowserIframe" src="" allow="autoplay; encrypted-media; fullscreen; camera; microphone" allowfullscreen></iframe>
-    </div>
-
     <script>
-        const APP_LIVE_URL = "https://g-1-six.vercel.app/";
         const API_KEY = 'AIzaSyB2QkQtCsg1WvLeMqnS1kU4FDbiHNAp1Pg';
 
-        let totalAdViewsCount = parseInt(localStorage.getItem('apex_ad_views') || '0');
-        let clickTriggerCount = parseInt(localStorage.getItem('apex_click_triggers') || '0');
-        let aiSearchCount = parseInt(localStorage.getItem('apex_ai_triggers') || '0');
-
-        function showApexCustomAd() {
-            if (totalAdViewsCount >= 10) return;
-            totalAdViewsCount++;
-            localStorage.setItem('apex_ad_views', totalAdViewsCount);
-
-            let adModal = document.getElementById('apexAdModal');
-            let adVideo = document.getElementById('apexAdVideo');
-            if (adModal) {
-                adModal.style.display = 'flex';
-                if (adVideo) { 
-                    adVideo.muted = false; 
-                    adVideo.currentTime = 0; 
-                    adVideo.play().catch(e => {
-                        adVideo.muted = true;
-                        adVideo.play();
-                    }); 
-                }
-            }
-        }
-
-        function closeApexAd() {
-            let adModal = document.getElementById('apexAdModal');
-            let adVideo = document.getElementById('apexAdVideo');
-            if (adModal) adModal.style.display = 'none';
-            if (adVideo) adVideo.pause();
-        }
-
-        // OPENS WEBSITE INSIDE THE APP WITHOUT LEAVING WEBVIEW!
-        function openInAppBrowser() {
-            closeApexAd();
-            let browserModal = document.getElementById('inAppBrowserModal');
-            let browserIframe = document.getElementById('inAppBrowserIframe');
-            let urlDisplay = document.getElementById('inappUrlDisplay');
-            
-            let targetUrl = "https://g-1-six.vercel.app/";
-            if (urlDisplay) urlDisplay.innerText = targetUrl;
-            if (browserIframe) browserIframe.src = targetUrl;
-            if (browserModal) browserModal.style.display = 'flex';
-        }
-
-        function closeInAppBrowser() {
-            let browserModal = document.getElementById('inAppBrowserModal');
-            let browserIframe = document.getElementById('inAppBrowserIframe');
-            if (browserIframe) browserIframe.src = '';
-            if (browserModal) browserModal.style.display = 'none';
-        }
-
-        // 1. Trigger ad after 10 seconds of opening app
         window.addEventListener('load', () => {
-            setTimeout(() => {
-                showApexCustomAd();
-            }, 10000);
-
             setTimeout(() => {
                 let splash = document.getElementById('splashScreen');
                 splash.style.opacity = '0';
@@ -481,7 +363,7 @@
                 }
             };
 
-            recognition.onerror = function(event) { stopMic(); };
+            recognition.onerror = function() { stopMic(); };
             recognition.onend = function() { stopMic(); };
         }
 
@@ -500,7 +382,7 @@
         document.addEventListener('touchend', function (event) {
             let now = (new Date()).getTime();
             if (now - lastTouchEnd <= 300) {
-                if (!event.target.closest('#playerModal') && !event.target.closest('#inAppBrowserModal')) { 
+                if (!event.target.closest('#playerModal')) { 
                     event.preventDefault(); 
                 }
             }
@@ -607,9 +489,9 @@
                 let longCard = document.createElement('div');
                 longCard.className = 'video-card';
                 longCard.innerHTML = `
-                    <div class="video-thumb" onclick="handleLongVideoClick('${id}')"><img src="${thumb}"></div>
+                    <div class="video-thumb" onclick="openLongPlayer('${id}')"><img src="${thumb}"></div>
                     <div class="video-info">
-                        <div class="video-details" onclick="handleLongVideoClick('${id}')">
+                        <div class="video-details" onclick="openLongPlayer('${id}')">
                             <div class="video-title">${title}</div>
                             <div class="video-meta">${channel} • ${views} views</div>
                         </div>
@@ -643,18 +525,6 @@
                     container.appendChild(duoRow);
                 }
             }
-        }
-
-        // 2. Long video click logic: 1st click + every 3rd click shows ad
-        function handleLongVideoClick(id) {
-            clickTriggerCount++;
-            localStorage.setItem('apex_click_triggers', clickTriggerCount);
-
-            if (clickTriggerCount === 1 || clickTriggerCount % 3 === 0) {
-                showApexCustomAd();
-            }
-
-            openLongPlayer(id);
         }
 
         function formatNumber(num) {
@@ -783,12 +653,6 @@
             let input = document.getElementById('aiUserInput');
             let query = input.value.trim();
             if(!query) return;
-
-            aiSearchCount++;
-            localStorage.setItem('apex_ai_triggers', aiSearchCount);
-            if (aiSearchCount % 5 === 0) {
-                showApexCustomAd();
-            }
 
             let welcomeScreen = document.getElementById('aiWelcomeScreen');
             if(welcomeScreen) {
